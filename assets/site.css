@@ -113,6 +113,7 @@ button:focus-visible {
   text-decoration: none;
 }
 
+.navigation a[aria-current="page"],
 .navigation a:hover {
   color: var(--accent);
   text-decoration: underline;
@@ -212,6 +213,6 @@ dd {
   .navigation ul {
     order: 1;
     width: 100%;
-    gap: .25rem 1rem;
+    column-gap: clamp(.55rem, 3vw, 1rem);
   }
 }

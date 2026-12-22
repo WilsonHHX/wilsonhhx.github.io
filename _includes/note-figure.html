@@ -1,7 +1,0 @@
-<figure>
-  {% assign image_url = include.path | relative_url %}
-  <a href="{{ image_url }}">
-    <img src="{{ image_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
-  </a>
-  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
-</figure>

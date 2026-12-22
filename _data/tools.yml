@@ -1,0 +1,15 @@
+- title: IEEE 738 Calculator
+  description: Calculate overhead conductor ampacity and plot temperature changes from CSV inputs.
+  platform: Windows · Python
+  image: /assets/tools/ampacity.webp
+  url: https://github.com/WilsonHHX/IEEE-738-2023-Calculation
+
+- title: Canadian Loading Zones
+  description: Explore CSA C22.3 No. 1-20 loading zones, wind stations and reference wind speeds in Google Earth.
+  platform: Google Earth · KMZ
+  image: /assets/tools/zones.webp
+  url: https://github.com/WilsonHHX/CSA-C22.3-NO.1-20_Canada-Loading-Zones-Visualization
+
+- title: PLS-CADD Cable Helper
+  description: Edit cable properties, compare conductor files and export plots and reports.
+  platform: Web · Private

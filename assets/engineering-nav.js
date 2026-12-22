@@ -1,0 +1,65 @@
+(() => {
+  const style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = "/assets/engineering-nav.css";
+  document.head.append(style);
+
+  if (window.parent !== window && window.name === "engineering-blog") {
+    document.documentElement.classList.add("embedded-blog");
+    const base = document.createElement("base");
+    base.target = "_top";
+    document.head.append(base);
+    return;
+  }
+
+  const link = document.querySelector('nav a[href="/engineering/"]');
+  if (!link) return;
+  const item = link.closest("li");
+  item.classList.add("engineering-nav");
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "engineering-trigger";
+  toggle.setAttribute("aria-label", "Engineering menu");
+  toggle.setAttribute("aria-controls", "engineering-options");
+  toggle.innerHTML = '<span>Engineering</span><i aria-hidden="true"></i>';
+  const menu = document.createElement("div");
+  menu.id = "engineering-options";
+  menu.innerHTML = '<a href="/blog/">Blog</a><a href="/engineering/tools/">Tools</a>';
+  item.append(toggle, menu);
+
+  const desktop = matchMedia("(min-width: 801px) and (hover: hover) and (pointer: fine)");
+  function setOpen(open) {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  function adapt() {
+    link.hidden = !desktop.matches;
+    setOpen(false);
+  }
+  adapt();
+  desktop.addEventListener("change", adapt);
+  item.addEventListener("pointerenter", () => {
+    if (desktop.matches) setOpen(true);
+  });
+  item.addEventListener("pointerleave", () => {
+    if (desktop.matches) setOpen(false);
+  });
+  toggle.addEventListener("click", () => setOpen(desktop.matches || menu.hidden));
+  item.addEventListener("focusout", (event) => {
+    if (!item.contains(event.relatedTarget)) setOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!item.contains(event.target)) setOpen(false);
+  });
+  item.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      setOpen(false);
+      toggle.focus();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setOpen(true);
+      menu.firstElementChild.focus();
+    }
+  });
+})();

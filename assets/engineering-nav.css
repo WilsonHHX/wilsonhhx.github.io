@@ -1,0 +1,111 @@
+.engineering-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.engineering-nav [hidden] {
+  display: none !important;
+}
+.engineering-trigger {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: 0.35rem 0.3rem;
+  border: 0;
+  cursor: pointer;
+}
+.engineering-trigger i {
+  display: inline-block;
+  width: 0.44rem;
+  height: 0.44rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.18rem) rotate(45deg);
+  margin-left: 0.25rem;
+}
+#engineering-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1100;
+  min-width: 9rem;
+  padding: 0.3rem;
+  border-radius: 0.45rem;
+  background: var(--global-bg-color, var(--background));
+  color: var(--global-text-color, var(--text));
+  border: 1px solid var(--global-divider-color, var(--border));
+  box-shadow: 0 8px 28px #0002;
+}
+#engineering-options a {
+  display: block;
+  text-align: left;
+  color: inherit;
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.25rem;
+}
+#engineering-options a:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
+  .engineering-trigger span {
+    display: none;
+  }
+}
+@media (max-width: 800px), (hover: none), (pointer: coarse) {
+  .engineering-trigger {
+    padding-inline: 0;
+  }
+  .engineering-nav > a {
+    display: none !important;
+  }
+  #navbar .engineering-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 575px) {
+  #navbar #engineering-options {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border: 0;
+  }
+  #navbar #engineering-options a {
+    text-align: center;
+  }
+}
+.embedded-blog body > header,
+.embedded-blog body > footer,
+.embedded-blog #progress {
+  display: none !important;
+}
+.embedded-blog body {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.embedded-blog [role="main"] {
+  margin-top: 0 !important;
+  max-width: 850px;
+  padding: 0 6% !important;
+}
+.embedded-blog .header-bar {
+  padding-top: 0;
+  margin-top: -1rem;
+}
+.embedded-blog .header-bar h1 {
+  font-size: clamp(2.5rem, 10vw, 5rem);
+}
+.embedded-blog .header-bar h2 {
+  font-size: clamp(1.15rem, 4vw, 2rem);
+}
+
+.navigation .engineering-nav {
+  z-index: 2;
+}
+@media (max-width: 575px) {
+  .navigation #engineering-options {
+    left: 0;
+    right: auto;
+  }
+}

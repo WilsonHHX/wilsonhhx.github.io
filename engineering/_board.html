@@ -1,0 +1,21 @@
+<div class="tools-board">
+  <h1>Tools</h1>
+  {% for tool in site.data.tools %}
+  <article class="software-card">
+    {% if tool.image %}
+    <img src="{{ tool.image | escape }}" alt="" width="156" height="116" />
+    {% else %}
+    <div class="conductor" aria-hidden="true"></div>
+    {% endif %}
+    <div>
+      <h2>
+        {% if tool.url %}
+        <a href="{{ tool.url | escape }}">{{ tool.title | escape }} ↗︎</a>
+        {% else %} {{ tool.title | escape }} {% endif %}
+      </h2>
+      <p>{{ tool.description | escape }}</p>
+      <small>{{ tool.platform | escape }}</small>
+    </div>
+  </article>
+  {% endfor %}
+</div>

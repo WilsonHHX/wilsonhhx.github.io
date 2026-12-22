@@ -1,0 +1,14 @@
+title: Wilson Huang
+url: https://wilsonhhx.github.io
+timezone: America/Vancouver
+permalink: /engineering/notes/:year/:title/
+markdown: kramdown
+highlighter: rouge
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: note

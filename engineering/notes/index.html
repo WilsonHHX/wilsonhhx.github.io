@@ -1,0 +1,52 @@
+---
+layout: notes
+title: Engineering Notes
+description: Notes on overhead power line design and engineering software by Wilson Huang.
+---
+<nav class="notes-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ '/engineering/' | relative_url }}">Engineering</a>
+</nav>
+<header class="notes-heading">
+  <h1>{{ page.title }}</h1>
+  <p>Overhead power line design and engineering software.</p>
+</header>
+
+{% assign featured = site.posts | where: 'featured', true %}
+{% if featured.size > 0 %}
+<section class="featured-notes" aria-labelledby="featured-title">
+  <h2 id="featured-title">Featured</h2>
+  <ul class="featured-grid">
+    {% for post in featured %}
+      <li>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+        {% include note-meta.html post=post %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section aria-labelledby="all-notes-title">
+  <h2 id="all-notes-title">All notes</h2>
+  <ul class="notes-list">
+    {% for post in site.posts %}
+      <li>
+        <article class="note-summary">
+          <div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+            {% include note-meta.html post=post %}
+          </div>
+          {% if post.thumbnail %}
+            <img class="note-thumbnail" src="{{ post.thumbnail | relative_url }}" alt="{{ post.thumbnail_alt | default: '' | escape }}" loading="lazy" decoding="async">
+          {% endif %}
+        </article>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+  <p class="notes-empty">No published notes yet.</p>
+{% endif %}

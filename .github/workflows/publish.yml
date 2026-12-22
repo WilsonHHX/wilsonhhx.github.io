@@ -1,0 +1,36 @@
+name: Publish al-folio
+on:
+  workflow_run:
+    workflows: ["Deploy site"]
+    types: [completed]
+    branches: [al-folio]
+
+permissions:
+  actions: read
+  pages: write
+  id-token: write
+  contents: read
+
+concurrency:
+  group: publish-al-folio
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    environment: github-pages
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: github-pages
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: artifact.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - uses: actions/deploy-pages@v4

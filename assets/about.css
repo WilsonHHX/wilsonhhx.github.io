@@ -1,0 +1,87 @@
+.post-header .desc {
+  font:
+    italic 1.25rem/1.5 Georgia,
+    serif;
+  margin-bottom: 1.6rem;
+}
+.profile.float-right {
+  margin-left: 2rem;
+}
+.profile:not(:has(img))::before {
+  content: "";
+  display: block;
+  aspect-ratio: 5 / 4;
+  border-radius: 5px;
+  border: 1px solid var(--global-divider-color);
+  background: color-mix(in srgb, var(--global-text-color) 4%, var(--global-bg-color));
+}
+.profile .more-info address {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-style: normal;
+}
+.bio {
+  line-height: 1.65;
+}
+.about-columns {
+  clear: both;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+}
+.about-columns section {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 1rem;
+}
+.about-columns h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.75rem;
+}
+.about-columns .news th {
+  padding-left: 0;
+  white-space: nowrap;
+  padding-right: 1rem;
+  font-weight: 500;
+}
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.35rem 0;
+}
+.contact-list i {
+  width: 1.1em;
+  text-align: center;
+  font-size: 1.1em;
+}
+@media (max-width: 680px) {
+  .profile.float-right {
+    float: none !important;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+    margin: 0 0 1.5rem;
+  }
+  .profile .more-info address {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .about-columns {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+    padding-top: 1rem;
+  }
+  .about-columns .news th {
+    white-space: normal;
+    padding-right: 0.65rem;
+  }
+}

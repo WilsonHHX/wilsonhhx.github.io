@@ -1,9 +1,16 @@
 (() => {
-  const style = document.createElement("link");
-  style.rel = "stylesheet";
-  style.href = "/assets/engineering-nav.css";
-  document.head.append(style);
-
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && typeof applyTheme === "function") {
+      document.documentElement.dataset.themeSetting = determineThemeSetting();
+      applyTheme();
+    }
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === "theme" && typeof applyTheme === "function") {
+      document.documentElement.dataset.themeSetting = event.newValue || "system";
+      applyTheme();
+    }
+  });
   if (window.parent !== window && window.name === "engineering-blog") {
     document.documentElement.classList.add("embedded-blog");
     return;
@@ -36,17 +43,8 @@
   const link = document.querySelector('nav a[href="/engineering/"]');
   if (!link) return;
   const item = link.closest("li");
-  item.classList.add("engineering-nav");
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "engineering-trigger";
-  toggle.setAttribute("aria-label", "Engineering menu");
-  toggle.setAttribute("aria-controls", "engineering-options");
-  toggle.innerHTML = '<span>Engineering</span><i aria-hidden="true"></i>';
-  const menu = document.createElement("div");
-  menu.id = "engineering-options";
-  menu.innerHTML = '<a href="/blog/">Blog</a><a href="/engineering/tools/">Tools</a>';
-  item.append(toggle, menu);
+  const toggle = item.querySelector(".engineering-trigger");
+  const menu = item.querySelector("#engineering-options");
 
   const desktop = matchMedia("(min-width: 801px) and (hover: hover) and (pointer: fine)");
   function setOpen(open) {

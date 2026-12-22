@@ -4,7 +4,7 @@
       diffusion: 42,
       organicStrength: 0.14,
       layers: [
-        { background: "#211f1a", delay: 0, duration: 690, easing: "easeOut" },
+        { background: "var(--global-bg-color)", delay: 0, duration: 690, easing: "easeOut" },
         { background: "radial-gradient(ellipse at 65% 38%, #a88056, #594033 70%, #372b23)", delay: 95, duration: 800, easing: "easeOut" },
         { background: "#322c28", delay: 220, duration: 960, easing: "easeOut" },
       ],
@@ -13,7 +13,7 @@
       diffusion: 58,
       organicStrength: 0.2,
       layers: [
-        { background: "#211f1a", delay: 0, duration: 920, easing: "easeOut" },
+        { background: "var(--global-bg-color)", delay: 0, duration: 920, easing: "easeOut" },
         { background: "radial-gradient(ellipse at 55% 40%, #a99570, #423632)", delay: 190, duration: 1060, easing: "easeOut" },
         { background: "#34312a", delay: 400, duration: 1290, easing: "easeOut" },
       ],
@@ -22,7 +22,7 @@
       diffusion: 28,
       organicStrength: 0.08,
       layers: [
-        { background: "#211f1a", delay: 0, duration: 550, easing: "easeOut" },
+        { background: "var(--global-bg-color)", delay: 0, duration: 550, easing: "easeOut" },
         { background: "radial-gradient(ellipse at 62% 45%, #7c7971, #3b3b38)", delay: 65, duration: 660, easing: "easeOut" },
         { background: "#2b2d28", delay: 150, duration: 800, easing: "easeOut" },
       ],

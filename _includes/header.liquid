@@ -1,0 +1,141 @@
+<link rel="stylesheet" href="/assets/engineering-nav.css">
+{% if page.url == '/photography/' %}
+  <link rel="stylesheet" href="/assets/photography.css">
+  <script src="/assets/photo-reveal.js"></script>
+{% endif %}
+<header>
+  <!-- Nav Bar -->
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+    <div class="container">
+      <a class="navbar-brand title font-weight-lighter" href="/"
+        ><span
+          ><strong>{{ site.first_name }}</strong> {{ site.last_name -}}
+        </span></a
+      >
+      <!-- Navbar Toggle -->
+      <button
+        class="navbar-toggler collapsed navbar-toggler-main"
+        type="button"
+        data-nav-toggle="navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
+        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+          {% assign entries = site.pages | where: 'nav', true | sort: 'nav_order' %}
+          <li class="nav-item {% if page.url == '/' %}active{% endif %}">
+            <a
+              class="nav-link"
+              href="/"
+              {% if page.url == '/' %}
+                aria-current="page"
+              {% endif %}
+              ><span>About</span></a
+            >
+          </li>
+          {% for entry in entries %}
+            {% assign current = false %}
+            {% if page.url contains entry.url %}
+              {% assign current = true %}
+            {% elsif entry.url == '/engineering/' and page.url contains '/blog/' %}
+              {% assign current = true %}
+            {% endif %}
+            <li class="nav-item {% if current %}active{% endif %}{% if entry.url == '/engineering/' %} engineering-nav{% endif %}">
+              <a
+                class="nav-link"
+                href="{{ entry.url | relative_url }}"
+                {% if current %}
+                  aria-current="location"
+                {% endif %}
+                ><span>{{ entry.title }}</span></a
+              >
+              {% if entry.url == '/engineering/' %}
+                <button
+                  type="button"
+                  class="engineering-trigger"
+                  aria-label="Engineering menu"
+                  aria-controls="engineering-options"
+                  aria-expanded="false"
+                >
+                  <span>Engineering</span><i aria-hidden="true"></i>
+                </button>
+                <div id="engineering-options" hidden>
+                  <a href="/blog/"><span>Blog</span></a>
+                  <a href="/engineering/tools/"><span>Tools</span></a>
+                </div>
+              {% endif %}
+            </li>
+          {% endfor %}
+          {% if site.search_enabled %}
+            <!-- Search -->
+            <li class="nav-item">
+              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
+                <span class="nav-link"
+                  ><span class="shortcut">ctrl k</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+                  </svg>
+                </span>
+              </button>
+            </li>
+          {% endif %}
+          {% if site.enable_darkmode %}
+            <!-- Toggle theme mode -->
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  id="light-toggle-system"
+                >
+                  <circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>
+                </svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  id="light-toggle-dark"
+                >
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+                </svg>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  id="light-toggle-light"
+                >
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+                </svg>
+              </button>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  {% if site.enable_progressbar %}
+    <!-- Scrolling Progress Bar -->
+    <progress id="progress" value="0">
+      <div class="progress-container">
+        <span class="progress-bar"></span>
+      </div>
+    </progress>
+  {% endif %}
+</header>

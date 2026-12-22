@@ -1,37 +1,36 @@
-.engineering {
-  color-scheme: light;
-  --background: #f4f7f9;
-  --text: #13283b;
-  --muted: #425c70;
-  --accent: #075c76;
-  --border: #cbd7df;
-  --header: #f4f7f9;
+[role="main"]:has(.engineering) {
+  max-width: none;
+  padding: 0;
+  margin-top: 0 !important;
 }
-
+.engineering {
+  --border: var(--global-divider-color);
+  --muted: var(--global-text-color-light);
+  --accent: var(--global-theme-color);
+}
 .engineering .container {
   max-width: 1040px;
   width: min(100% - 3rem, 1040px);
 }
 
-.engineering main {
-  padding: 0;
+.engineering-content ul {
+  list-style: disc;
 }
 
 .engineering-hero {
-  background-color: #102d45;
-  background-image:
-    linear-gradient(90deg, #102d45 40%, transparent 100%),
-    linear-gradient(#b6d6eb17 1px, transparent 1px),
-    linear-gradient(90deg, #b6d6eb17 1px, transparent 1px);
-  background-size: auto, 40px 40px, 40px 40px;
-  color: #f6f9fc;
+  background-color: var(--global-bg-color);
+  border-bottom: 1px solid var(--border);
+  color: var(--global-text-color);
   padding-block: clamp(3.2rem, 9vw, 7.2rem);
 }
 
 .engineering-label {
-  color: #a4deec;
-  font: 500 .82rem/1.4 "IBM Plex Mono", "Courier New", monospace;
-  letter-spacing: .14em;
+  color: var(--accent);
+  font:
+    500 0.82rem/1.4 "IBM Plex Mono",
+    "Courier New",
+    monospace;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
@@ -40,30 +39,30 @@
   max-width: 13ch;
   font-size: clamp(2.65rem, 7.5vw, 5.8rem);
   font-weight: 680;
-  letter-spacing: -.06em;
+  letter-spacing: -0.06em;
   line-height: 1.02;
 }
 
 .engineering-hero h1 + p {
   max-width: 54ch;
   margin-top: 1.4rem;
-  color: #d5e4ee;
+  color: var(--muted);
   font-size: clamp(1rem, 2vw, 1.16rem);
 }
 
 .section-links {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem 1.75rem;
+  gap: 0.4rem 1.75rem;
   margin-top: 1.6rem;
 }
 
 .section-links a {
-  color: #a4deec;
+  color: var(--accent);
 }
 
 .section-links a:focus-visible {
-  outline-color: #a4deec;
+  outline-color: var(--accent);
 }
 
 .engineering-content {
@@ -83,7 +82,7 @@
 .engineering-entry {
   display: grid;
   grid-template-columns: minmax(12rem, 1fr) 2fr;
-  gap: .45rem 2rem;
+  gap: 0.45rem 2rem;
   padding-block: 1.1rem;
   border-top: 1px solid var(--border);
 }
@@ -102,52 +101,18 @@
 }
 
 .engineering-content li + li {
-  margin-top: .4rem;
+  margin-top: 0.4rem;
 }
 
 .project-panel {
   border: 1px solid var(--border);
   border-inline-start: 4px solid var(--accent);
-  background: #fff;
+  background: var(--global-bg-color);
   padding: clamp(1rem, 3vw, 1.65rem);
 }
 
 .project-panel ul {
-  margin-top: .7rem;
-}
-
-.photography {
-  color-scheme: light;
-  --background: #f8f4ec;
-  --header: #f8f4ec;
-  --text: #27241f;
-  --accent: #815238;
-  --border: #d8cfc1;
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-.photography .container {
-  max-width: 1240px;
-  width: min(100% - 4rem, 1240px);
-}
-
-.photography .site-header {
-  position: static;
-}
-
-.photography .navigation {
-  min-height: 4.6rem;
-}
-
-.photography-content {
-  padding-block: clamp(5rem, 15vw, 12rem) 5rem;
-  text-align: center;
-}
-
-.photography-content h1 {
-  font-size: clamp(2.9rem, 11vw, 8.5rem);
-  font-weight: 400;
-  letter-spacing: -.065em;
+  margin-top: 0.7rem;
 }
 
 @media (max-width: 600px) {
@@ -159,8 +124,7 @@
     display: none;
   }
 
-  .engineering .container,
-  .photography .container {
+  .engineering .container {
     width: calc(100% - 2rem);
   }
 }

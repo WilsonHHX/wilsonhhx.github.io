@@ -25,7 +25,7 @@
 
   function showPanel(active) {
     for (const panel of [board, app, details]) panel.hidden = panel !== active;
-    back.textContent = active === board ? "Tools" : "← Back to Tools";
+    back.querySelector("span").textContent = active === board ? "Tools" : "← Back to Tools";
     tools.scrollTop = active === board ? scrollPosition : 0;
   }
   back.addEventListener("click", () => {

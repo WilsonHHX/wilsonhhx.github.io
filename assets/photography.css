@@ -1,29 +1,13 @@
-:root {
-  color-scheme: dark;
-  --background: #111210;
-  --header: #111210;
-  --text: #f1efe8;
-  --muted: #b7b5aa;
-  --accent: #e2c99e;
-  --border: #35352e;
-  background: #111210;
+body:has(.photography-content) {
+  --text: var(--global-text-color);
+  --muted: var(--global-text-color-light);
+  --border: var(--global-divider-color);
+  --accent: var(--global-theme-color);
 }
-.photography {
-  --background: #111210;
-  --header: #111210;
-  --text: #f1efe8;
-  --muted: #b7b5aa;
-  --accent: #e2c99e;
-  --border: #35352e;
-}
-.photography .container {
-  width: min(100% - 3rem, 1440px);
-}
-.photography .site-header {
-  position: relative;
-}
-.photography .navigation {
-  min-height: 4.4rem;
+[role="main"]:has(.photography-content) {
+  max-width: 1440px;
+  margin-top: 0 !important;
+  padding-inline: 1.5rem;
 }
 .photography-content {
   padding-block: clamp(3.5rem, 9vw, 8rem) 5rem;
@@ -68,13 +52,14 @@
   transform: translate3d(var(--card-x), var(--card-y), 0);
 }
 .photo-card {
+  border-radius: 0;
   display: block;
   width: 100%;
   padding: 0;
   margin: 0 0 var(--gutter);
   break-inside: avoid;
   overflow: hidden;
-  background: #22231e;
+  background: var(--global-bg-color);
   border: 0;
   cursor: zoom-in;
 }
@@ -99,12 +84,12 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: #111210ef;
+  background: var(--global-bg-color);
   color: var(--text);
   overflow: hidden;
 }
 .photo-viewer::backdrop {
-  background: #111210;
+  background: var(--global-bg-color);
 }
 .photo-stage {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -127,7 +112,7 @@
   width: 2.75rem;
   height: 2.75rem;
   color: inherit;
-  background: #272823;
+  background: var(--global-bg-color);
   border: 1px solid var(--border);
   border-radius: 50%;
   font:
@@ -141,7 +126,7 @@
   inset: 0;
   z-index: 1300;
   pointer-events: none;
-  background: #211f1a;
+  background: var(--global-bg-color);
 }
 .photo-reveal-stack,
 .photo-reveal-layer {
@@ -172,6 +157,7 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
+  mix-blend-mode: difference;
   pointer-events: none;
   opacity: 0;
   transition: opacity 180ms ease;
@@ -201,18 +187,18 @@
 .cursor-dot::before {
   width: 5px;
   height: 5px;
-  background: #fff2d9;
+  background: #ffffff;
 }
 .cursor-ring::before {
   width: 32px;
   height: 32px;
-  border: 1px solid #fff2d9bc;
+  border: 1px solid #ffffffbc;
 }
 .cursor-plus {
   position: absolute;
   top: 0;
   left: 0;
-  color: #fff2d9;
+  color: #ffffff;
   font:
     25px/1 system-ui,
     sans-serif;
@@ -240,8 +226,8 @@
   opacity: 0.65;
 }
 @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .photography[data-custom-cursor],
-  .photography[data-custom-cursor] :is(a, button, .photo-stage) {
+  body[data-custom-cursor],
+  body[data-custom-cursor] :is(a, button, .photo-stage) {
     cursor: none;
   }
   .photo-cursor {
@@ -254,8 +240,8 @@
   }
 }
 @media (max-width: 540px) {
-  .photography .container {
-    width: calc(100% - 2rem);
+  [role="main"]:has(.photography-content) {
+    padding-inline: 1rem;
   }
   .photo-grid {
     --columns: 1;

@@ -12,9 +12,9 @@ permalink: /engineering/
   <div class="workspace-bar">
     <a href="/engineering/experience/">Experience &amp; education</a>
     <div role="group" aria-label="Panel layout" class="layout-options">
-      <button type="button" data-view="blog" aria-pressed="false" title="Hide Tools">Blog only</button>
-      <button type="button" data-view="both" aria-pressed="true" title="Show both panels">Split</button>
-      <button type="button" data-view="tools" aria-pressed="false" title="Hide Blog">Tools only</button>
+      <button type="button" data-view="blog" aria-pressed="false" title="Hide Tools"><span>Blog only</span></button>
+      <button type="button" data-view="both" aria-pressed="true" title="Show both panels"><span>Split</span></button>
+      <button type="button" data-view="tools" aria-pressed="false" title="Hide Blog"><span>Tools only</span></button>
     </div>
   </div>
   <div class="panels">
@@ -34,7 +34,7 @@ permalink: /engineering/
       aria-valuemax="75"
     ></div>
     <section class="tools-panel" aria-label="Tools">
-      <button class="panel-link board-return" type="button">Tools</button>
+      <button class="panel-link board-return" type="button"><span>Tools</span></button>
       {% include_relative _board.html %}
       <div class="tool-details" hidden></div>
       <iframe class="tool-app" title="Engineering tool" hidden></iframe>

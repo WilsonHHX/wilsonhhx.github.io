@@ -58,7 +58,7 @@
   align-self: flex-start;
   font-size: 0.95rem;
 }
-.blog-panel iframe {
+.panels iframe {
   width: 100%;
   flex: 1;
   min-height: 0;
@@ -215,4 +215,27 @@
 
 .tools-panel .tools-board {
   padding-top: 2rem;
+}
+
+.tools-panel [hidden] {
+  display: none !important;
+}
+.board-return {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--global-theme-color);
+}
+.board-return:hover {
+  text-decoration: underline;
+}
+.tool-details {
+  margin: 1rem 6%;
+}
+.tool-details img {
+  max-width: 100%;
+  max-height: 35vh;
+  object-fit: contain;
+  margin-bottom: 1rem;
 }

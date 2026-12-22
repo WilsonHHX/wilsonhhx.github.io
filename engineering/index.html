@@ -34,8 +34,10 @@ permalink: /engineering/
       aria-valuemax="75"
     ></div>
     <section class="tools-panel" aria-label="Tools">
-      <a class="panel-link" href="/engineering/tools/">Tools ↗︎</a>
+      <button class="panel-link board-return" type="button">Tools</button>
       {% include_relative _board.html %}
+      <div class="tool-details" hidden></div>
+      <iframe class="tool-app" title="Engineering tool" hidden></iframe>
     </section>
   </div>
   <nav class="mobile-choice" aria-label="Engineering">

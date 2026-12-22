@@ -6,9 +6,6 @@
 
   if (window.parent !== window && window.name === "engineering-blog") {
     document.documentElement.classList.add("embedded-blog");
-    const base = document.createElement("base");
-    base.target = "_top";
-    document.head.append(base);
     return;
   }
 
@@ -34,8 +31,16 @@
   }
   function adapt() {
     link.hidden = !desktop.matches;
+    menu.lastElementChild.href = desktop.matches ? "/engineering/#tools" : "/engineering/tools/";
     setOpen(false);
   }
+  menu.lastElementChild.addEventListener("click", (event) => {
+    const boardButton = document.querySelector(".board-return");
+    if (!desktop.matches || !boardButton || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setOpen(false);
+    boardButton.click();
+  });
   adapt();
   desktop.addEventListener("change", adapt);
   item.addEventListener("pointerenter", () => {

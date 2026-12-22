@@ -36,3 +36,16 @@ Use standard Markdown images or the al-folio figure include.
 ```
 
 Use fenced code blocks with a language name for syntax highlighting. Set `lang: zh-CN` in a Chinese note so browsers and screen readers use the correct language. Omit `math` for posts without equations.
+
+## Publish photographs
+
+Add web-sized copies to `assets/photos/` on the `al-folio` branch. Keep the full-resolution originals in your own storage. List the images in `_data/photography.yml` in the order you want them to appear. Remove the initial `[]` before adding the first entry.
+
+```yaml
+- file: coast.webp
+  alt: Low clouds over the coast
+  width: 1200
+  height: 800
+```
+
+Use the image’s pixel dimensions. The gallery puts each photo in the shortest available column and uses the same display copy in the viewer.

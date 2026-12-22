@@ -9,6 +9,30 @@
     return;
   }
 
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.addEventListener("click", (event) => {
+      const destination = event.target.closest('a[href="/photography/"]');
+      if (
+        !destination ||
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        location.pathname === "/photography/"
+      )
+        return;
+      const bounds = destination.getBoundingClientRect();
+      const x = event.detail ? event.clientX : bounds.left + bounds.width / 2;
+      const y = event.detail ? event.clientY : bounds.top + bounds.height / 2;
+      try {
+        sessionStorage.setItem("photography-reveal", JSON.stringify({ x: x / innerWidth, y: y / innerHeight, time: Date.now() }));
+      } catch {
+        // Navigation still works with storage disabled.
+      }
+    });
+  }
+
   const link = document.querySelector('nav a[href="/engineering/"]');
   if (!link) return;
   const item = link.closest("li");

@@ -12,4 +12,5 @@
 
 - title: PLS-CADD Cable Helper
   description: Edit cable properties, compare conductor files and export plots and reports.
-  platform: Web · Private
+  platform: Web · v1.3.7
+  url: /engineering/tools/cable-helper/
